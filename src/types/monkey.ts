@@ -1,8 +1,8 @@
 import type { mango } from "./mango"
 
 //everything that defines a monkey
-export type monkeyType= "simple"|"genius"|"weird"|"mage"|"buff"|"super"|"lazy"|"zombie"
-
+export type monkeyType= "simple"|"genius"|"mage"|"buff"|"super"|"lazy"|"zombie"
+export const monkeyTypeArray:monkeyType[] = ["simple","genius","mage","buff","super","lazy","zombie"]
 export interface monkey{
     id:number,
     name:string,
@@ -109,3 +109,5 @@ export const zombieMonkeyDefault: monkey = {
     nextLvlXp: 50,
     mangos: [null,null,null]
 }
+
+export const monkeyDefaults:monkey[] = [simpleMonkeyDefault,geniusMonkeyDefault,mageMonkeyDefault,buffMonkeyDefault,superMonkeyDefault,lazyMonkeyDefault,zombieMonkeyDefault]
