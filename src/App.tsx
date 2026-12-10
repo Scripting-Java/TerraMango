@@ -7,21 +7,22 @@ import { useState } from 'react'
 //but i like mangos more
 //so im feeding them mangos
 function App() {
-  const [game,setGame] = useState<game>({team:[createMonkey(),createMonkey(),createMonkey()],mangos:0})
-  const monkey:monkey = createMonkey()
+  const [game, setGame] = useState<game>({ team: [createMonkey(), createMonkey(), createMonkey()], mangos: 0 })
   return (
     <>
       <h1>MangoMonkeys</h1>
       <p>Mangos:{game.mangos}</p>
       <p>Team:</p>
-      {game.team.map((monkey,ind)=>(
-        <details key={ind}>
-          <summary>{monkey.name}</summary>
-          <p>Attack:{monkey.atk}</p>
-          <p>Defense:{monkey.def}</p>
-          <p>Intelligence:{monkey.int}</p>
-        </details>
-      ))}
+      <div className='vert'>
+        {game.team.map((monkey, ind) => (
+          <details key={ind}>
+            <summary>{monkey.name}</summary>
+            <p>Attack:{monkey.atk.toFixed(2)}</p>
+            <p>Defense:{monkey.def.toFixed(2)}</p>
+            <p>Intelligence:{monkey.int.toFixed(2)}</p>
+          </details>
+        ))}
+      </div>
     </>
   )
 }

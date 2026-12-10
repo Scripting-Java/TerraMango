@@ -1,1 +1,12 @@
-
+.vert{
+  display: flex;
+  flex-direction: row;
+  gap:20px;
+  align-items: center;
+  padding: 10px;
+  background-color: rgb(241, 204, 204);
+  color:black;
+  width: fit-content;
+  justify-content: center;
+  margin: 10px auto;
+}
