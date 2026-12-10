@@ -6,7 +6,7 @@ export function createMonkey() {
     let monkey: monkey = simpleMonkeyDefault
     for (const temp of monkeyDefaults) {
         if (temp.type === tempMonkeyType)
-            monkey = temp
+            monkey = {...temp, mangos:[...temp.mangos]}
     }
     const mult = 1+15*Math.random()/100
     monkey.atk*=mult
