@@ -9,15 +9,22 @@ import { useEffect, useState } from 'react'
 function App() {
   const [game, setGame] = useState<game>({ team: [createMonkey(), createMonkey(), createMonkey()], mangos: 0, trees:[{mangoProd:1,modMangoChance:0.005,level:1,xp:0,nextXPLevel:100}] })
   const [selected, setSelected] = useState<number | null>(null)
-  
+  const treeCost = 25
+
   function handleTeamChange(){
     if(selected!==null){
       setGame({...game,team:spin(game.team,selected)})
       setSelected(null)
     }
   }
-  function checkTrees(){
-    for(const tree in game.trees)
+  function buyTree(){
+    setGame(prev=>{
+      if(prev.mangos<treeCost)
+        return prev
+      return{...prev,mangos:prev.mangos-treeCost,
+        trees:[...prev.trees,{mangoProd:1,modMangoChance:0.1,level:1,xp:0,nextXPLevel:100}]
+      }
+    })
   }
 
   useEffect(()=>{
@@ -66,6 +73,21 @@ function App() {
           </div>
         ))}
       </div>
+      <h2>Orchard</h2>
+        <div className='vert'>
+          {game.trees.map((tree,ind)=>(
+            <div className='card' key={ind}>
+              <h3>Mango Tree {ind+1}</h3>
+              <p>Level: {tree.level}</p>
+              <p>Production: {tree.mangoProd.toFixed(2)}</p>
+              <p>Modifier Chance: {(tree.modMangoChance*100).toFixed(2)}%</p>
+              <p>XP: {tree.xp.toFixed(2)}/{tree.nextXPLevel}</p>
+            </div>
+          ))}
+        </div>
+        <button onClick={buyTree} disabled={game.mangos<treeCost}>
+          Buy Tree For {treeCost} Mangos
+        </button>
     </>
   )
 }
