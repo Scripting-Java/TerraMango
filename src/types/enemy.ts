@@ -8,7 +8,7 @@ export interface enemy{
     type:enemyTypes,
     hp:number,
     maxHP:number,
-    mangoesEaten:number
+    mangoesPerSecond:number
 }
 
 export const defTankEnemy:enemy = {
@@ -17,7 +17,7 @@ export const defTankEnemy:enemy = {
     type: "tank",
     hp: 250,
     maxHP: 250,
-    mangoesEaten: 0
+    mangoesPerSecond: 0
 }
 
 export const defNormalEnemy:enemy = {
@@ -26,7 +26,7 @@ export const defNormalEnemy:enemy = {
     type: "normal",
     hp: 150,
     maxHP: 150,
-    mangoesEaten: 0
+    mangoesPerSecond: 0
 }
 
 export const defEasyEnemy:enemy = {
@@ -35,5 +35,5 @@ export const defEasyEnemy:enemy = {
     type: "easy",
     hp: 100,
     maxHP: 100,
-    mangoesEaten: 0
+    mangoesPerSecond: 0
 }

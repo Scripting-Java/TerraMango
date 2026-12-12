@@ -1,4 +1,5 @@
 import './App.css'
+import { createEnemy } from './createEnemy'
 import { createMonkey } from './createMonkey'
 import { spin } from './spin'
 import type { game } from './types/game'
@@ -7,107 +8,134 @@ import { useEffect, useState } from 'react'
 //but i like mangos more
 //so im feeding them mangos
 function App() {
-  const [game, setGame] = useState<game>({ team: [createMonkey(), createMonkey(), createMonkey()], mangos: 0, trees:[{mangoProd:1,modMangoChance:0.005,level:1,xp:0,nextXPLevel:100}] })
+  const [game, setGame] = useState<game>({
+    team: [createMonkey(), createMonkey(), createMonkey()],
+    mangos: 0,
+    trees: [{ mangoProd: 1, modMangoChance: 0.005, level: 1, xp: 0, nextXPLevel: 100 }],
+    enemies: []
+  })
   const [selected, setSelected] = useState<number | null>(null)
   const treeCost = 25
 
-  function handleTeamChange(){
-    if(selected!==null){
-      setGame({...game,team:spin(game.team,selected)})
+  function handleTeamChange() {
+    if (selected !== null) {
+      setGame({ ...game, team: spin(game.team, selected) })
       setSelected(null)
     }
   }
-  function buyTree(){
-    setGame(prev=>{
-      if(prev.mangos<treeCost)
+
+  function buyTree() {
+    setGame(prev => {
+      if (prev.mangos < treeCost)
         return prev
-      return{...prev,mangos:prev.mangos-treeCost,
-        trees:[...prev.trees,{mangoProd:1,modMangoChance:0.01,level:1,xp:0,nextXPLevel:100}]
+      return {
+        ...prev, mangos: prev.mangos - treeCost,
+        trees: [...prev.trees, { mangoProd: 1, modMangoChance: 0.01, level: 1, xp: 0, nextXPLevel: 100 }]
       }
     })
   }
-  function getProd(){
-    const trees=game.trees
-    let prod =0
-    for(const tree of trees){
-      prod+=tree.mangoProd
+  
+  function getProd() {
+    const trees = game.trees
+    let prod = 0
+    for (const tree of trees) {
+      prod += tree.mangoProd
     }
     return prod
   }
-  function getCumulativeChance(){
-    const chances = game.trees.map(tree=>tree.modMangoChance)
+  
+  function getCumulativeChance() {
+    const chances = game.trees.map(tree => tree.modMangoChance)
     const max = Math.max(...chances)
-    let cumulativeChance:number
-    if(game.trees.length>10)
-      cumulativeChance=max*Math.log(game.trees.length)
+    let cumulativeChance: number
+    if (game.trees.length > 10)
+      cumulativeChance = max * Math.log(game.trees.length)
     else
-      cumulativeChance=max
+      cumulativeChance = max
     return cumulativeChance
   }
 
-  useEffect(()=>{
-    const interval = setInterval(()=>{
-      setGame(prev=>{
+  function fight(){
+    const enemy = createEnemy(game.enemies)
+    setGame(prev=>({...prev,enemies:[...prev.enemies, enemy]}))
+  }
+
+  //tree stuff
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setGame(prev => {
         let totMangos = 0
         const trees = prev.trees.map(tree => {
           let prod = tree.mangoProd
-          totMangos+=prod
-          let xp = tree.xp+prod*0.1
+          totMangos += prod
+          let xp = tree.xp + prod * 0.1
           let lvl = tree.level
-          let xpNextLvl=tree.nextXPLevel
-          if(xp>=xpNextLvl){
-            xp-=xpNextLvl
-            lvl+=1
-            xpNextLvl=Math.ceil(xpNextLvl*1.05)
+          let xpNextLvl = tree.nextXPLevel
+          if (xp >= xpNextLvl) {
+            xp -= xpNextLvl
+            lvl += 1
+            xpNextLvl = Math.ceil(xpNextLvl * 1.05)
           }
-          return{...tree,mangoProd:prod,level:lvl,xp:xp,nextXPLevel:xpNextLvl}
+          return { ...tree, mangoProd: prod, level: lvl, xp: xp, nextXPLevel: xpNextLvl }
         })
-        return{...prev,mangos:prev.mangos+totMangos,trees}
+        return { ...prev, mangos: prev.mangos + totMangos, trees }
       })
-    },1000)
-    return ()=>clearInterval(interval)
+    }, 1000)
+    return () => clearInterval(interval)
   })
-   
+
   return (
     <>
       <h1>MangoMonkeys</h1>
       <p>Mangos:{game.mangos}</p>
       <p>Production:{getProd()}</p>
-      <p>Cumulative Modifier Mango Chance:{getCumulativeChance()*100}%</p>
+      <p>Cumulative Modifier Mango Chance:{getCumulativeChance() * 100}%</p>
       <p>Team:</p>
       <div className='vert'>
         {game.team.map((monkey, ind) => (
-          <div key={ind} className={selected===ind ? "card selected":"card"}>
+          <div key={ind} className={selected === ind ? "card selected" : "card"}>
             <details>
               <summary>{monkey.name}</summary>
               <p>Attack:{monkey.atk.toFixed(2)}</p>
               <p>Defense:{monkey.def.toFixed(2)}</p>
               <p>Intelligence:{monkey.int.toFixed(2)}</p>
             </details>
-            <button onClick={()=>setSelected(ind)}>
-              {selected===ind ? "Selected":"Select"}
+            <button onClick={() => setSelected(ind)}>
+              {selected === ind ? "Selected" : "Select"}
             </button>
-            <button onClick={handleTeamChange} disabled={selected===null}>
+            <button onClick={handleTeamChange} disabled={selected === null}>
               Spin
             </button>
           </div>
         ))}
       </div>
       <h2>Orchard</h2>
-        <div className='vert'>
-          {game.trees.map((tree,ind)=>(
-            <div className='card' key={ind}>
-              <h3>Mango Tree {ind+1}</h3>
-              <p>Level: {tree.level}</p>
-              <p>Production: {tree.mangoProd.toFixed(2)}</p>
-              <p>Modifier Chance: {(tree.modMangoChance*100).toFixed(2)}%</p>
-              <p>XP: {tree.xp.toFixed(2)}/{tree.nextXPLevel}</p>
-            </div>
-          ))}
-        </div>
-        <button onClick={buyTree} disabled={game.mangos<treeCost}>
-          Buy Tree For {treeCost} Mangos
-        </button>
+      <div className='vert'>
+        {game.trees.map((tree, ind) => (
+          <div className='card' key={ind}>
+            <h3>Mango Tree {ind + 1}</h3>
+            <p>Level: {tree.level}</p>
+            <p>Production: {tree.mangoProd.toFixed(2)}</p>
+            <p>Modifier Chance: {(tree.modMangoChance * 100).toFixed(2)}%</p>
+            <p>XP: {tree.xp.toFixed(2)}/{tree.nextXPLevel}</p>
+          </div>
+        ))}
+      </div>
+      <h2>Enemies</h2>
+      <div className='vert'>
+        {game.enemies.map(enemy=>(
+          <div className='card' key={enemy.id}>
+            <h3>{enemy.name}</h3>
+            <p>Type:{enemy.type}</p>
+            <p>HP:{enemy.hp}/{enemy.maxHP}</p>
+            <p>Eats: {enemy.mangoesPerSecond} Mangoes/second</p>
+          </div>
+        ))}
+      </div>
+      <button onClick={fight}>Fight!</button>
+      <button onClick={buyTree} disabled={game.mangos < treeCost}>
+        Buy Tree For {treeCost} Mangos
+      </button>
     </>
   )
 }
