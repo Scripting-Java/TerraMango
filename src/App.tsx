@@ -22,7 +22,7 @@ function App() {
       if(prev.mangos<treeCost)
         return prev
       return{...prev,mangos:prev.mangos-treeCost,
-        trees:[...prev.trees,{mangoProd:1,modMangoChance:0.1,level:1,xp:0,nextXPLevel:100}]
+        trees:[...prev.trees,{mangoProd:1,modMangoChance:0.01,level:1,xp:0,nextXPLevel:100}]
       }
     })
   }
