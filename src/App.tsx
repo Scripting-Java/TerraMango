@@ -26,6 +26,24 @@ function App() {
       }
     })
   }
+  function getProd(){
+    const trees=game.trees
+    let prod =0
+    for(const tree of trees){
+      prod+=tree.mangoProd
+    }
+    return prod
+  }
+  function getCumulativeChance(){
+    const chances = game.trees.map(tree=>tree.modMangoChance)
+    const max = Math.max(...chances)
+    let cumulativeChance:number
+    if(game.trees.length>10)
+      cumulativeChance=max*Math.log(game.trees.length)
+    else
+      cumulativeChance=max
+    return cumulativeChance
+  }
 
   useEffect(()=>{
     const interval = setInterval(()=>{
@@ -54,6 +72,8 @@ function App() {
     <>
       <h1>MangoMonkeys</h1>
       <p>Mangos:{game.mangos}</p>
+      <p>Production:{getProd()}</p>
+      <p>Cumulative Modifier Mango Chance:{getCumulativeChance()*100}%</p>
       <p>Team:</p>
       <div className='vert'>
         {game.team.map((monkey, ind) => (
