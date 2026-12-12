@@ -17,7 +17,7 @@ export const defTankEnemy:enemy = {
     type: "tank",
     hp: 250,
     maxHP: 250,
-    mangoesPerSecond: 0
+    mangoesPerSecond: 40
 }
 
 export const defNormalEnemy:enemy = {
@@ -26,7 +26,7 @@ export const defNormalEnemy:enemy = {
     type: "normal",
     hp: 150,
     maxHP: 150,
-    mangoesPerSecond: 0
+    mangoesPerSecond: 30
 }
 
 export const defEasyEnemy:enemy = {
@@ -35,5 +35,5 @@ export const defEasyEnemy:enemy = {
     type: "easy",
     hp: 100,
     maxHP: 100,
-    mangoesPerSecond: 0
+    mangoesPerSecond: 15
 }
