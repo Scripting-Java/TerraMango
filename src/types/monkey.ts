@@ -102,7 +102,7 @@ export const zombieMonkeyDefault: monkey = {
     name: "Zombie Monkey",
     type: "zombie",
     atk: 4,
-    def: 18,
+    def: 3,
     int: 2,
     level: 1,
     xp: 0,
