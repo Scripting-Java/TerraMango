@@ -1,5 +1,5 @@
 import './App.css'
-import { createEnemy } from './create/createEnemy'
+import { getAttackInterval } from './logic/attackInterval'
 import { createMonkey } from './create/createMonkey'
 import { createWave } from './create/createWave'
 import { getMonkeyDmg } from './logic/monkeyDamage'
@@ -19,7 +19,7 @@ function App() {
     battling:false
   })
   const [selected, setSelected] = useState<number | null>(null)
-  const [wave,setWave] = useState(0)
+  const [tick,setTick] = useState(0)
   const treeCost = 25
 
   function handleTeamChange() {
@@ -92,10 +92,23 @@ function App() {
       const complete = next>=enemies.length
       //return properly
       if(complete)
-        return{...prev,wave:createWave(prev.wave.number+1)}
+        return{...prev,wave:createWave(prev.wave.number+1),battling:false}
       return{...prev,wave:{...prev.wave,enemies,currentEnemy:next}}
     })
   }
+
+  function handleAttack(){
+    if(tick>=getAttackInterval(game.team)){
+      teamAttack()
+      setTick(0)
+    }
+  }
+
+  //game tick(every 100 milliseconds)
+  useEffect(()=>{
+    const interval = setInterval(()=>{setTick(prev=>prev+.1)},100)
+    return ()=>clearInterval(interval)
+  })
 
   //tree stuff
   useEffect(() => {
@@ -171,7 +184,7 @@ function App() {
         {game.battling ? "Battling":"Fight"}
       </button>
       {game.battling && (
-        <button onClick={teamAttack}>Attack</button>
+        <button onClick={handleAttack} disabled={tick<getAttackInterval(game.team)}>Attack</button>
       )}
       <button onClick={buyTree} disabled={game.mangos < treeCost}>
         Buy Tree For {treeCost} Mangos
