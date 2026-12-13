@@ -1,4 +1,4 @@
-import { monkeyDefaults, monkeyTypeArray, simpleMonkeyDefault, type monkey, type monkeyType } from "./types/monkey"
+import { monkeyDefaults, monkeyTypeArray, simpleMonkeyDefault, type monkey, type monkeyType } from "../types/monkey"
 
 export function createMonkey() {
     const randIndex = Math.floor(Math.random() * monkeyTypeArray.length)

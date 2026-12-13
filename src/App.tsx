@@ -1,6 +1,7 @@
 import './App.css'
-import { createEnemy } from './createEnemy'
-import { createMonkey } from './createMonkey'
+import { createEnemy } from './create/createEnemy'
+import { createMonkey } from './create/createMonkey'
+import { createWave } from './create/createWave'
 import { spin } from './spin'
 import type { game } from './types/game'
 import { useEffect, useState } from 'react'
@@ -12,9 +13,12 @@ function App() {
     team: [createMonkey(), createMonkey(), createMonkey()],
     mangos: 0,
     trees: [{ mangoProd: 1, modMangoChance: 0.005, level: 1, xp: 0, nextXPLevel: 100 }],
-    enemies: []
+    enemies: [],
+    wave:createWave(1),
+    battling:false
   })
   const [selected, setSelected] = useState<number | null>(null)
+  const [wave,setWave] = useState(0)
   const treeCost = 25
 
   function handleTeamChange() {
@@ -56,8 +60,9 @@ function App() {
   }
 
   function fight(){
-    const enemy = createEnemy(game.enemies)
-    setGame(prev=>({...prev,enemies:[...prev.enemies, enemy]}))
+    if(game.wave.currentEnemy>=game.wave.enemies.length)
+      return
+    setGame(prev=>({...prev,battling:true}))  
   }
 
   //tree stuff
@@ -121,18 +126,18 @@ function App() {
           </div>
         ))}
       </div>
-      <h2>Enemies</h2>
-      <div className='vert'>
-        {game.enemies.map(enemy=>(
-          <div className='card' key={enemy.id}>
-            <h3>{enemy.name}</h3>
-            <p>Type:{enemy.type}</p>
-            <p>HP:{enemy.hp}/{enemy.maxHP}</p>
-            <p>Eats: {enemy.mangoesPerSecond} Mangoes/second</p>
-          </div>
-        ))}
+      <div className='wave'>
+        <h2>Current Wave: {game.wave.number}</h2>
+        {game.battling &&(
+          <>
+            <h3>{game.wave.enemies[game.wave.currentEnemy].name}</h3>
+            <p>HP:{game.wave.enemies[game.wave.currentEnemy].hp}/{game.wave.enemies[game.wave.currentEnemy].maxHP}</p>
+          </>
+        )}
       </div>
-      <button onClick={fight}>Fight!</button>
+      <button onClick={fight} disabled={game.battling}>
+        {game.battling ? "Battling":"Fight"}
+      </button>
       <button onClick={buyTree} disabled={game.mangos < treeCost}>
         Buy Tree For {treeCost} Mangos
       </button>

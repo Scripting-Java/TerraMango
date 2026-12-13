@@ -1,4 +1,4 @@
-import { createMonkey } from "./createMonkey";
+import { createMonkey } from "./create/createMonkey";
 import type { monkey } from "./types/monkey";
 
 export function spin(team:monkey[],selected:number):monkey[]{

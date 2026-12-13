@@ -1,4 +1,4 @@
-import { defEasyEnemy, defNormalEnemy, defTankEnemy, type enemy} from "./types/enemy";
+import { defEasyEnemy, defNormalEnemy, defTankEnemy, type enemy} from "../types/enemy";
 
 export function createEnemy(enemies:enemy[]):enemy{
     let enemy:enemy
