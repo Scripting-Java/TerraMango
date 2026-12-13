@@ -15,16 +15,16 @@ function App() {
     mangos: 0,
     trees: [{ mangoProd: 1, modMangoChance: 0.005, level: 1, xp: 0, nextXPLevel: 100 }],
     enemies: [],
-    wave:createWave(1),
-    battling:false,
-    lost:false
+    wave: createWave(1),
+    battling: false,
+    lost: false
   })
   const [selected, setSelected] = useState<number | null>(null)
-  const [tick,setTick] = useState(0)
+  const [tick, setTick] = useState(0)
   const treeCost = 25
 
   function handleTeamChange() {
-    if (selected !== null) {
+    if (selected !== null && !game.lost) {
       setGame({ ...game, team: spin(game.team, selected) })
       setSelected(null)
     }
@@ -40,7 +40,7 @@ function App() {
       }
     })
   }
-  
+
   function getProd() {
     const trees = game.trees
     let prod = 0
@@ -49,7 +49,7 @@ function App() {
     }
     return prod
   }
-  
+
   function getCumulativeChance() {
     const chances = game.trees.map(tree => tree.modMangoChance)
     const max = Math.max(...chances)
@@ -61,61 +61,66 @@ function App() {
     return cumulativeChance
   }
 
-  function startFight(){
-    if(game.wave.currentEnemy>=game.wave.enemies.length)
+  function startFight() {
+    if (game.wave.currentEnemy >= game.wave.enemies.length)
       return
-    setGame(prev=>({...prev,battling:true}))  
+    setGame(prev => {
+      if (!prev.lost)
+        return { ...prev, battling: true }
+      else
+        return prev
+    })
   }
 
-  function teamAttack(){
-    setGame(prev=>{
+  function teamAttack() {
+    setGame(prev => {
       //you can't attack if you're not battling
-      if(!prev.battling)
+      if (!prev.battling)
         return prev
       //enemy being attacked rn
       const enemyIndex = prev.wave.currentEnemy
       //if ur out of enemies you win
-      if(enemyIndex>=prev.wave.enemies.length)
+      if (enemyIndex >= prev.wave.enemies.length)
         return prev
       let totalDmg = 0
-      for(const monkey of prev.team){
-        totalDmg+=getMonkeyDmg(monkey)
+      for (const monkey of prev.team) {
+        totalDmg += getMonkeyDmg(monkey)
       }
       const enemies = [...prev.wave.enemies]
-      const target = {...enemies[enemyIndex]}
-      target.hp = Math.max(0,target.hp-totalDmg)
-      enemies[enemyIndex]=target
-      const defeated = target.hp===0
+      const target = { ...enemies[enemyIndex] }
+      target.hp = Math.max(0, target.hp - totalDmg)
+      enemies[enemyIndex] = target
+      const defeated = target.hp === 0
       let next = enemyIndex
-      if(defeated)
-        next = enemyIndex+1
+      if (defeated)
+        next = enemyIndex + 1
       //if you run out of enemies the wave finishes
-      const complete = next>=enemies.length
+      const complete = next >= enemies.length
       //return properly
-      if(complete)
-        return{...prev,wave:createWave(prev.wave.number+1),battling:false}
-      return{...prev,wave:{...prev.wave,enemies,currentEnemy:next}}
+      if (complete)
+        return { ...prev, wave: createWave(prev.wave.number + 1), battling: false }
+      return { ...prev, wave: { ...prev.wave, enemies, currentEnemy: next } }
     })
   }
 
-  function handleAttack(){
-    if(tick>=getAttackInterval(game.team)){
+  function handleAttack() {
+    if (tick >= getAttackInterval(game.team)) {
       teamAttack()
       setTick(0)
     }
   }
 
   //game tick(every 100 milliseconds)
-  useEffect(()=>{
-    const interval = setInterval(()=>{setTick(prev=>prev+.1)},100)
-    return ()=>clearInterval(interval)
-  },[])
+  useEffect(() => {
+    const interval = setInterval(() => { setTick(prev => prev + .1) }, 100)
+    return () => clearInterval(interval)
+  }, [])
 
   //tree stuff
   useEffect(() => {
     const interval = setInterval(() => {
       setGame(prev => {
-        if(prev.lost)
+        if (prev.lost)
           return prev
         let totMangos = 0
         const trees = prev.trees.map(tree => {
@@ -135,26 +140,26 @@ function App() {
       })
     }, 1000)
     return () => clearInterval(interval)
-  },[])
+  }, [])
 
   //enemy mango theft
   //one enemey steals mangos every second
-  useEffect(()=>{
-    const interval = setInterval(()=>{
-      setGame(prev=>{
-        if(!prev.battling)
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setGame(prev => {
+        if (!prev.battling)
           return prev
         //only one enemy at a time steals mangos
         const enemy = prev.wave.enemies[prev.wave.currentEnemy]
-        if(!enemy)
+        if (!enemy)
           return prev
-        const mangos = Math.max(0,prev.mangos-enemy.mangoesPerSecond)
-        return{...prev,mangos,battling:mangos>0,lost:mangos===0}
+        const mangos = Math.max(0, prev.mangos - enemy.mangoesPerSecond)
+        return { ...prev, mangos, battling: mangos > 0, lost: mangos === 0 }
       })
-    },1000)
+    }, 1000)
     return () => clearInterval(interval)
-  },[])
-  
+  }, [])
+
   return (
     <>
       <h1>MangoMonkeys</h1>
@@ -181,6 +186,9 @@ function App() {
         ))}
       </div>
       <h2>Orchard</h2>
+      <button onClick={buyTree} disabled={game.mangos < treeCost}>
+        Buy A Tree For {treeCost} Mangos
+      </button>
       <div className='vert'>
         {game.trees.map((tree, ind) => (
           <div className='card' key={ind}>
@@ -194,28 +202,26 @@ function App() {
       </div>
       <div className='wave'>
         <h2>Current Wave: {game.wave.number}</h2>
-        {game.battling &&(
+        {game.battling && (
           <>
             <h3>{game.wave.enemies[game.wave.currentEnemy].name}</h3>
             <p>HP:{game.wave.enemies[game.wave.currentEnemy].hp}/{game.wave.enemies[game.wave.currentEnemy].maxHP}</p>
           </>
         )}
       </div>
-      <button onClick={startFight} disabled={game.battling}>
-        {game.battling ? "Battling":"Fight"}
-      </button>
+      {!game.lost &&
+        <button onClick={startFight} disabled={game.battling}>
+          {game.battling ? "Battling" : "Fight"}
+        </button>}
       {game.battling && (
-        <button onClick={handleAttack} disabled={tick<getAttackInterval(game.team)}>Attack</button>
+        <button onClick={handleAttack} disabled={tick < getAttackInterval(game.team)}>Attack</button>
       )}
-      <button onClick={buyTree} disabled={game.mangos < treeCost}>
-        Buy Tree For {treeCost} Mangos
-      </button>
-    {game.lost && (
-      <div className='lost'>
-      <h1>You Have Lost!</h1>
-      <p>Refresh The Page To Play Again</p>
-      </div>
-    )}
+      {game.lost && (
+        <div className='lost'>
+          <h1>You Have Lost!</h1>
+          <p>Refresh The Page To Play Again</p>
+        </div>
+      )}
     </>
   )
 }
