@@ -97,8 +97,10 @@ function App() {
       //if you run out of enemies the wave finishes
       const complete = next >= enemies.length
       //return properly
-      if (complete)
-        return { ...prev, wave: createWave(prev.wave.number + 1), battling: false }
+      if (complete) {
+        const reward = prev.wave.number * 25
+        return { ...prev, wave: createWave(prev.wave.number + 1), battling: false, mangos: prev.mangos + reward }
+      }
       return { ...prev, wave: { ...prev.wave, enemies, currentEnemy: next } }
     })
   }
