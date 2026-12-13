@@ -1,5 +1,11 @@
 import type { monkey, monkeyType } from "../types/monkey";
 import simple from "../assets/Monkeys/SimpleMonkey.png"
+import genius from "../assets/Monkeys/geniusMonkey.png"
+import mage from "../assets/Monkeys/MageMonkey.png"
+import buff from "../assets/Monkeys/BuffMonkey.png"
+import superMonkey from "../assets/Monkeys/SuperMonkey.png"
+import lazy from "../assets/Monkeys/Lazy.png"
+import zombie from "../assets/Monkeys/ZombieMonkey.png"
 import "./monkeyCard.css"
 
 interface monkeyCard {
@@ -14,6 +20,18 @@ interface monkeyCard {
 function getMonkeyImg(type: monkeyType) {
     if (type === "simple")
         return simple
+    if(type==="genius")
+        return genius
+    if(type==="mage")
+        return mage
+    if(type==="buff")
+        return buff
+    if(type==="super")
+        return superMonkey
+    if(type==="lazy")
+        return lazy
+    if(type==="zombie")
+        return zombie
 }
 
 function MonkeyCard({ monkey, index, selected, select, spin, canSpin }: monkeyCard) {
