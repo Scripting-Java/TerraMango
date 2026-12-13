@@ -1,4 +1,5 @@
 import type { enemy } from "./enemy";
+import type { modifierMango } from "./modifierMango";
 import type { monkey } from "./monkey";
 import type { tree } from "./tree";
 import type { wave } from "./wave";
@@ -10,5 +11,6 @@ export interface game{
     enemies: enemy[],
     wave:wave,
     battling:boolean,
-    lost:boolean
+    lost:boolean,
+    modifierMangos: modifierMango[]
 }

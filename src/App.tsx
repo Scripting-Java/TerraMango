@@ -7,6 +7,7 @@ import { spin } from './spin'
 import type { game } from './types/game'
 import { useEffect, useState } from 'react'
 import MonkeyCard from './components/monkeyCard'
+import { createModifierMango } from './create/createModifierMango'
 //i know monkeys like bananas
 //but i like mangos more
 //so im feeding them mangos
@@ -18,7 +19,8 @@ function App() {
     enemies: [],
     wave: createWave(1),
     battling: false,
-    lost: false
+    lost: false,
+    modifierMangos:[],
   })
   const [selected, setSelected] = useState<number | null>(null)
   const [tick, setTick] = useState(0)
@@ -99,19 +101,23 @@ function App() {
       const complete = next >= enemies.length
       //return properly
       if (complete) {
+        const modMangos = [...prev.modifierMangos]
+        if(Math.random()<Math.min(1,getCumulativeChance()))
+          modMangos.push(createModifierMango())
         const reward = prev.wave.number * 25
-        return { ...prev, wave: createWave(prev.wave.number + 1), battling: false, mangos: prev.mangos + reward }
+        return { ...prev, wave: createWave(prev.wave.number + 1), battling: false, mangos: prev.mangos + reward, modifierMangos:modMangos }
       }
       return { ...prev, wave: { ...prev.wave, enemies, currentEnemy: next } }
     })
   }
-
+  
   function handleAttack() {
     if (tick >= getAttackInterval(game.team)) {
       teamAttack()
       setTick(0)
     }
   }
+
 
   //game tick(every 100 milliseconds)
   useEffect(() => {
