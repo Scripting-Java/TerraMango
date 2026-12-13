@@ -108,7 +108,7 @@ function App() {
   useEffect(()=>{
     const interval = setInterval(()=>{setTick(prev=>prev+.1)},100)
     return ()=>clearInterval(interval)
-  })
+  },[])
 
   //tree stuff
   useEffect(() => {
@@ -132,7 +132,7 @@ function App() {
       })
     }, 1000)
     return () => clearInterval(interval)
-  })
+  },[])
 
   //enemy mango theft
   //one enemey steals mangos every second
@@ -150,7 +150,7 @@ function App() {
       })
     },1000)
     return () => clearInterval(interval)
-  })
+  },[])
 
   return (
     <>
