@@ -1,10 +1,12 @@
 import type { modifierMango } from "../types/modifierMango";
 import "./modifierInv.css"
 interface modifier {
-    mangos: modifierMango[]
+    mangos: modifierMango[],
+    canEquip:boolean,
+    equip:(index:number)=>void
 }
 
-export default function ModifierMangoInv({ mangos }: modifier) {
+export default function ModifierMangoInv({ mangos, canEquip,equip }: modifier) {
     return (
         <div className="modifier">
             <h2>Modifier Mangos</h2>
@@ -30,6 +32,7 @@ export default function ModifierMangoInv({ mangos }: modifier) {
                     {!mango.isMult && mango.int!==undefined && (
                         <p>Intelligence: {(mango.int)}</p>
                     )}
+                    <button onClick={()=>equip(index)} disabled={!canEquip}>Equip</button>
                 </div>
             ))}
         </div>

@@ -119,6 +119,25 @@ function App() {
     }
   }
 
+  function handleMangoEquip(index:number){
+    if(selected===null)
+      return
+    setGame(prev=>{
+      const team = [...prev.team]
+      const monkey = {...team[selected], mangos:[...team[selected].mangos]}
+      //ik this weird but apparently this most efficient way to
+      //find first empty slot
+      const slot = monkey.mangos.indexOf(null)
+      if(slot===-1)
+        return prev
+      monkey.mangos[slot] = prev.modifierMangos[index]
+      team[selected]=monkey
+      const modifiers = [...prev.modifierMangos]
+      modifiers.splice(index,1)
+      return {...prev,team,modifierMangos:modifiers}
+    })
+  }
+
   //game tick(every 100 milliseconds)
   useEffect(() => {
     const interval = setInterval(() => { setTick(prev => prev + .1) }, 100)
@@ -196,7 +215,7 @@ function App() {
           </div>
         ))}
       </div>
-      <ModifierMangoInv mangos={game.modifierMangos}></ModifierMangoInv>
+      <ModifierMangoInv mangos={game.modifierMangos} canEquip={selected!==null&&game.team[selected].mangos.includes(null)} equip={handleMangoEquip}></ModifierMangoInv>
       <div className='wave'>
         <h2>Current Wave: {game.wave.number}</h2>
         {game.battling && (

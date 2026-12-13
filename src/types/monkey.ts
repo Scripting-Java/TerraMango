@@ -1,4 +1,4 @@
-import type { mango } from "./mango"
+import type { modifierMango } from "./modifierMango"
 
 //everything that defines a monkey
 export type monkeyType= "simple"|"genius"|"mage"|"buff"|"super"|"lazy"|"zombie"
@@ -13,7 +13,7 @@ export interface monkey{
     level:number,
     xp:number,
     nextLvlXp:number
-    mangos:(mango|null)[]
+    mangos:(modifierMango|null)[]
 }
 
 // some default monkeys that i can duplicate and change later
