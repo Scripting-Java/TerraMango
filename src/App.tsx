@@ -77,7 +77,7 @@ function App() {
       if(enemyIndex>=prev.wave.enemies.length)
         return prev
       let totalDmg = 0
-      for(const monkey of game.team){
+      for(const monkey of prev.team){
         totalDmg+=getMonkeyDmg(monkey)
       }
       const enemies = [...prev.wave.enemies]
@@ -90,7 +90,10 @@ function App() {
         next = enemyIndex+1
       //if you run out of enemies the wave finishes
       const complete = next>=enemies.length
-      return{...prev,wave:{...prev.wave,enemies,currentEnemy:next},battling:!complete}
+      //return properly
+      if(complete)
+        return{...prev,wave:createWave(prev.wave.number+1)}
+      return{...prev,wave:{...prev.wave,enemies,currentEnemy:next}}
     })
   }
 
