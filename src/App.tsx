@@ -6,6 +6,7 @@ import { getMonkeyDmg } from './logic/monkeyDamage'
 import { spin } from './spin'
 import type { game } from './types/game'
 import { useEffect, useState } from 'react'
+import MonkeyCard from './components/monkeyCard'
 //i know monkeys like bananas
 //but i like mangos more
 //so im feeding them mangos
@@ -171,20 +172,7 @@ function App() {
       <p>Team:</p>
       <div className='vert'>
         {game.team.map((monkey, ind) => (
-          <div key={ind} className={selected === ind ? "card selected" : "card"}>
-            <details>
-              <summary>{monkey.name}</summary>
-              <p>Attack:{monkey.atk.toFixed(2)}</p>
-              <p>Defense:{monkey.def.toFixed(2)}</p>
-              <p>Intelligence:{monkey.int.toFixed(2)}</p>
-            </details>
-            <button onClick={() => setSelected(ind)}>
-              {selected === ind ? "Selected" : "Select"}
-            </button>
-            <button onClick={handleTeamChange} disabled={selected === null}>
-              Spin
-            </button>
-          </div>
+          <MonkeyCard key={monkey.id} monkey={monkey} index={ind} selected={selected===ind} select={()=>setSelected(ind)} spin={handleTeamChange} canSpin={selected!==null}></MonkeyCard>
         ))}
       </div>
       <h2>Orchard</h2>
