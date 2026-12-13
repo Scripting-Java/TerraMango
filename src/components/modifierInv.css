@@ -1,7 +1,7 @@
 .modifier{
     font-family: "Bitter";
-    background-color: #e8d9a9;
-    color:#49351c;
+    background-color: #56725a;
+    color: black;
     border: 4px solid #98783d;
     border-radius: 15px;
     padding:15px;
@@ -10,7 +10,8 @@
 
 .modifier h2{
     text-align: center;
-    color:#385b36;
+    color:#ffffff;
+    font-family: "bitter";
 }
 
 .modifierMango{
@@ -19,7 +20,10 @@
     width:180px;
     border-radius: 12px;
     background-color: #f4c65e;
-    border: 3px solid #b58b32;
+    border: 3px solid #98783d;
+    height: 170px;
+    width: 220px;
+    margin:4px;
 }
 
 .modifierMango h3{
@@ -31,4 +35,35 @@
 .modifierMango p{
     font-size:13px;
     margin:6px;
+}
+
+.sweet{
+    background-color: #f9d976;
+    border-color: #98783d;
+}
+
+.radioactive{
+    background-color: #aef33f;
+    border-color: #98783d;
+}
+
+.sour{
+    background-color: #e2f5d1;
+    border-color: #98783d;
+}
+
+.spiky{
+    background-color: #e7a832;
+    border-color: #98783d;
+}
+
+.ripe{
+    background-color: #ff891c;
+    border-color: #98783d;
+}
+
+.rotten{
+    background-color: #555042;
+    border-color: #98783d;
+    color: white;
 }

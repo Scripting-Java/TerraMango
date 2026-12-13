@@ -21,7 +21,7 @@ function App() {
     wave: createWave(1),
     battling: false,
     lost: false,
-    modifierMangos:[],
+    modifierMangos:[createModifierMango(),createModifierMango(),createModifierMango(),createModifierMango(),],
   })
   const [selected, setSelected] = useState<number | null>(null)
   const [tick, setTick] = useState(0)
