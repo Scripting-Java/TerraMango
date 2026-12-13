@@ -134,6 +134,24 @@ function App() {
     return () => clearInterval(interval)
   })
 
+  //enemy mango theft
+  //one enemey steals mangos every second
+  useEffect(()=>{
+    const interval = setInterval(()=>{
+      setGame(prev=>{
+        if(!prev.battling)
+          return prev
+        //only one enemy at a time steals mangos
+        const enemy = prev.wave.enemies[prev.wave.currentEnemy]
+        if(!enemy)
+          return prev
+        const mangos = Math.max(0,prev.mangos-enemy.mangoesPerSecond)
+        return{...prev,mangos,battling:mangos>0}
+      })
+    },1000)
+    return () => clearInterval(interval)
+  })
+
   return (
     <>
       <h1>MangoMonkeys</h1>
