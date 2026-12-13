@@ -2,6 +2,7 @@ import './App.css'
 import { createEnemy } from './create/createEnemy'
 import { createMonkey } from './create/createMonkey'
 import { createWave } from './create/createWave'
+import { getMonkeyDmg } from './create/monkeyDamage'
 import { spin } from './spin'
 import type { game } from './types/game'
 import { useEffect, useState } from 'react'
@@ -59,10 +60,38 @@ function App() {
     return cumulativeChance
   }
 
-  function fight(){
+  function startFight(){
     if(game.wave.currentEnemy>=game.wave.enemies.length)
       return
     setGame(prev=>({...prev,battling:true}))  
+  }
+
+  function teamAttack(){
+    setGame(prev=>{
+      //you can't attack if you're not battling
+      if(!prev.battling)
+        return prev
+      //enemy being attacked rn
+      const enemyIndex = prev.wave.currentEnemy
+      //if ur out of enemies you win
+      if(enemyIndex>=prev.wave.enemies.length)
+        return prev
+      let totalDmg = 0
+      for(const monkey of game.team){
+        totalDmg+=getMonkeyDmg(monkey)
+      }
+      const enemies = [...prev.wave.enemies]
+      const target = {...enemies[enemyIndex]}
+      target.hp = Math.max(0,target.hp-totalDmg)
+      enemies[enemyIndex]=target
+      const defeated = target.hp===0
+      let next = enemyIndex
+      if(defeated)
+        next = enemyIndex+1
+      //if you run out of enemies the wave finishes
+      const complete = next>=enemies.length
+      return{...prev,wave:{...prev.wave,enemies,currentEnemy:next},battling:!complete}
+    })
   }
 
   //tree stuff
@@ -135,9 +164,12 @@ function App() {
           </>
         )}
       </div>
-      <button onClick={fight} disabled={game.battling}>
+      <button onClick={startFight} disabled={game.battling}>
         {game.battling ? "Battling":"Fight"}
       </button>
+      {game.battling && (
+        <button onClick={teamAttack}>Attack</button>
+      )}
       <button onClick={buyTree} disabled={game.mangos < treeCost}>
         Buy Tree For {treeCost} Mangos
       </button>
