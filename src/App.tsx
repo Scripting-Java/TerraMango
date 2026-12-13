@@ -8,6 +8,7 @@ import type { game } from './types/game'
 import { useEffect, useState } from 'react'
 import MonkeyCard from './components/monkeyCard'
 import { createModifierMango } from './create/createModifierMango'
+import ModifierMangoInv from './components/modifierInv'
 //i know monkeys like bananas
 //but i like mangos more
 //so im feeding them mangos
@@ -110,14 +111,13 @@ function App() {
       return { ...prev, wave: { ...prev.wave, enemies, currentEnemy: next } }
     })
   }
-  
+
   function handleAttack() {
     if (tick >= getAttackInterval(game.team)) {
       teamAttack()
       setTick(0)
     }
   }
-
 
   //game tick(every 100 milliseconds)
   useEffect(() => {
@@ -196,6 +196,7 @@ function App() {
           </div>
         ))}
       </div>
+      <ModifierMangoInv mangos={game.modifierMangos}></ModifierMangoInv>
       <div className='wave'>
         <h2>Current Wave: {game.wave.number}</h2>
         {game.battling && (
