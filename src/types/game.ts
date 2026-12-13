@@ -9,5 +9,6 @@ export interface game{
     trees:tree[],
     enemies: enemy[],
     wave:wave,
-    battling:boolean
+    battling:boolean,
+    lost:boolean
 }

@@ -18,3 +18,28 @@
   border:3px solid #3478d4;
   background-color: #e1edff;
 }
+
+.lost{
+  color:#910000;
+  padding: 25px;
+  background-color: black;
+  border-radius: 20px;
+  width:fit-content;
+  margin:20px auto;
+  border: 6px dashed #910000;
+  font-weight: bold;
+}
+
+.lost h1{
+  color:#910000;
+}
+
+button{
+  border-radius: 10px;  
+  width:fit-content;
+  padding:10px;
+  margin:5px auto;
+  color: rgb(234, 248, 255);
+  background-color: #213c61;
+  border: 2px solid #3478d4;
+}

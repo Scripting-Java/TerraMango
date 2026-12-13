@@ -16,7 +16,8 @@ function App() {
     trees: [{ mangoProd: 1, modMangoChance: 0.005, level: 1, xp: 0, nextXPLevel: 100 }],
     enemies: [],
     wave:createWave(1),
-    battling:false
+    battling:false,
+    lost:false
   })
   const [selected, setSelected] = useState<number | null>(null)
   const [tick,setTick] = useState(0)
@@ -114,6 +115,8 @@ function App() {
   useEffect(() => {
     const interval = setInterval(() => {
       setGame(prev => {
+        if(prev.lost)
+          return prev
         let totMangos = 0
         const trees = prev.trees.map(tree => {
           let prod = tree.mangoProd
@@ -146,12 +149,12 @@ function App() {
         if(!enemy)
           return prev
         const mangos = Math.max(0,prev.mangos-enemy.mangoesPerSecond)
-        return{...prev,mangos,battling:mangos>0}
+        return{...prev,mangos,battling:mangos>0,lost:mangos===0}
       })
     },1000)
     return () => clearInterval(interval)
   },[])
-
+  
   return (
     <>
       <h1>MangoMonkeys</h1>
@@ -207,6 +210,12 @@ function App() {
       <button onClick={buyTree} disabled={game.mangos < treeCost}>
         Buy Tree For {treeCost} Mangos
       </button>
+    {game.lost && (
+      <div className='lost'>
+      <h1>You Have Lost!</h1>
+      <p>Refresh The Page To Play Again</p>
+      </div>
+    )}
     </>
   )
 }
