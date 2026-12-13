@@ -1,0 +1,46 @@
+@import url('https://fonts.googleapis.com/css2?family=Bitter:wght@400;500;600;700&display=swap');
+
+.card {
+    font-family: "Bitter";
+    background-color: rgb(126, 172, 125);
+    color: black;
+    border: 4px solid #337742;
+    border-radius: 12px;
+    padding: 15px;
+    width: 300px;
+    height: fit-content;
+}
+
+.card.selected {
+    border: 3px solid #223825;
+    background-color: #304e33;
+    color:white;
+}
+.card.selected h2{
+    color:white;
+}
+
+.card img {
+    margin-top: 5px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 15px;
+    width: 240px;
+    height: 240px;
+}
+
+.card h2{
+    font-family: "Bitter";
+    color:black;
+    font-size:28px;
+}
+
+.monkeyButton {
+    font-family: "Bitter";
+    font-size:15px;
+    gap:10px;
+}
+
+.buttonHolder{
+    display:flex;
+}
