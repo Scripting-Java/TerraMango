@@ -7,6 +7,7 @@ import superMonkey from "../assets/Monkeys/SuperMonkey.png"
 import lazy from "../assets/Monkeys/Lazy.png"
 import zombie from "../assets/Monkeys/ZombieMonkey.png"
 import "./monkeyCard.css"
+import { getMonkeyBuffs } from "../logic/monkeyBuffs";
 
 interface monkeyCard {
     monkey: monkey,
@@ -36,6 +37,7 @@ function getMonkeyImg(type: monkeyType) {
 }
 
 function MonkeyCard({ monkey, index, selected, select, spin, canSpin, unequip }: monkeyCard) {
+    const buffs = getMonkeyBuffs(monkey)
     return (
         <div key={index} className={selected ? "card selected" : "card"}>
             <details>
@@ -43,9 +45,9 @@ function MonkeyCard({ monkey, index, selected, select, spin, canSpin, unequip }:
                     <h2>{monkey.name}</h2>
                     <img src={getMonkeyImg(monkey.type)}></img>
                 </summary>
-                <p>Attack:{monkey.atk.toFixed(2)}</p>
-                <p>Defense:{monkey.def.toFixed(2)}</p>
-                <p>Intelligence:{monkey.int.toFixed(2)}</p>
+                <p>Attack:{buffs.atk.toFixed(2)}</p>
+                <p>Defense:{buffs.def.toFixed(2)}</p>
+                <p>Intelligence:{buffs.int.toFixed(2)}</p>
             </details>
             <div className="mangos">
                 {monkey.mangos.map((mango, index) => (
