@@ -122,8 +122,6 @@ function App() {
   function handleMangoEquip(index:number){
     if(selected===null)
       return
-    if(!game.team[selected].mangos.includes(null))
-      return
     setGame(prev=>{
       const team = [...prev.team]
       const monkey = {...team[selected], mangos:[...team[selected].mangos]}
@@ -217,7 +215,7 @@ function App() {
           </div>
         ))}
       </div>
-      <ModifierMangoInv mangos={game.modifierMangos} equip={handleMangoEquip}></ModifierMangoInv>
+      <ModifierMangoInv mangos={game.modifierMangos} canEquip={selected!==null&&game.team[selected].mangos.includes(null)} equip={handleMangoEquip}></ModifierMangoInv>
       <div className='wave'>
         <h2>Current Wave: {game.wave.number}</h2>
         {game.battling && (
