@@ -14,7 +14,8 @@ interface monkeyCard {
     selected: boolean,
     select: () => void,
     spin: () => void,
-    canSpin: boolean
+    canSpin: boolean,
+    unequip: (index:number)=>void
 }
 
 function getMonkeyImg(type: monkeyType) {
@@ -34,7 +35,7 @@ function getMonkeyImg(type: monkeyType) {
         return zombie
 }
 
-function MonkeyCard({ monkey, index, selected, select, spin, canSpin }: monkeyCard) {
+function MonkeyCard({ monkey, index, selected, select, spin, canSpin, unequip }: monkeyCard) {
     return (
         <div key={index} className={selected ? "card selected" : "card"}>
             <details>
@@ -52,6 +53,7 @@ function MonkeyCard({ monkey, index, selected, select, spin, canSpin }: monkeyCa
                         {mango ? (
                             <>
                                 <h3>{mango.name}</h3>
+                                <button className="monkeyButton" onClick={()=>unequip(index)}>Unequip</button>
                                 {mango.isMult && mango.atk !== undefined && (
                                     <p>ATK: {(mango.atk + 1) * 100}%</p>
                                 )}

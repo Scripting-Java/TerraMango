@@ -119,6 +119,7 @@ function App() {
     }
   }
 
+  //index of slot to unequip
   function handleMangoEquip(index:number){
     if(selected===null)
       return
@@ -135,6 +136,24 @@ function App() {
       const modifiers = [...prev.modifierMangos]
       modifiers.splice(index,1)
       return {...prev,team,modifierMangos:modifiers}
+    })
+  }
+
+  function unequipMango(index:number){
+    if(selected===null)
+      return
+    setGame(prev=>{
+      const team = [...prev.team]
+      const monkey = {...team[selected],mangos:[...team[selected].mangos]}
+      const mango = monkey.mangos[index]
+      //can't unequip if you don't have mango
+      if(!mango)
+        return prev
+      //make previous slot empty
+      monkey.mangos[index] = null
+      //overwrite w/ new copy of monkey
+      team[selected]=monkey
+      return {...prev,team:team,modifierMangos:[...prev.modifierMangos,mango]}
     })
   }
 
@@ -197,7 +216,7 @@ function App() {
       <p>Team:</p>
       <div className='vert'>
         {game.team.map((monkey, ind) => (
-          <MonkeyCard key={monkey.id} monkey={monkey} index={ind} selected={selected===ind} select={()=>setSelected(ind)} spin={handleTeamChange} canSpin={selected!==null}></MonkeyCard>
+          <MonkeyCard key={monkey.id} monkey={monkey} index={ind} selected={selected===ind} select={()=>setSelected(ind)} spin={handleTeamChange} canSpin={selected!==null} unequip={unequipMango}></MonkeyCard>
         ))}
       </div>
       <h2>Orchard</h2>
