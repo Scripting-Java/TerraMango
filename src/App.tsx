@@ -16,7 +16,7 @@ import { levelUp } from './logic/levelUP'
 function App() {
   const [game, setGame] = useState<game>({
     team: [createMonkey(), createMonkey(), createMonkey()],
-    mangos: 0,
+    mangos: 100,
     trees: [{ mangoProd: 1, modMangoChance: 0.005, level: 1, xp: 0, nextXPLevel: 100 }],
     enemies: [],
     wave: createWave(1),

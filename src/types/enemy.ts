@@ -15,25 +15,25 @@ export const defTankEnemy:enemy = {
     id: 0,
     name: "Tanky Mango Bandit",
     type: "tank",
-    hp: 250,
-    maxHP: 250,
-    mangoesPerSecond: 40
+    hp: 150,
+    maxHP: 150,
+    mangoesPerSecond: 20
 }
 
 export const defNormalEnemy:enemy = {
     id: 0,
     name: "Mango Bandit",
     type: "normal",
-    hp: 150,
-    maxHP: 150,
-    mangoesPerSecond: 30
+    hp: 100,
+    maxHP: 100,
+    mangoesPerSecond: 15
 }
 
 export const defEasyEnemy:enemy = {
     id: 0,
     name: "Weak Mango Bandit",
     type: "easy",
-    hp: 100,
-    maxHP: 100,
-    mangoesPerSecond: 15
+    hp: 50,
+    maxHP: 50,
+    mangoesPerSecond:5
 }
