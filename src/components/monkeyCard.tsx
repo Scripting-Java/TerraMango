@@ -48,6 +48,8 @@ function MonkeyCard({ monkey, index, selected, select, spin, canSpin, unequip }:
                 <p>Attack:{buffs.atk.toFixed(2)}</p>
                 <p>Defense:{buffs.def.toFixed(2)}</p>
                 <p>Intelligence:{buffs.int.toFixed(2)}</p>
+                <p>Level: {monkey.level}</p>
+                <p>{monkey.xp.toFixed(1)}/{monkey.nextLvlXp}</p>
             </details>
             <div className="mangos">
                 {monkey.mangos.map((mango, index) => (

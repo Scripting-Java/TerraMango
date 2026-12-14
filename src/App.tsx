@@ -9,6 +9,7 @@ import { useEffect, useState } from 'react'
 import MonkeyCard from './components/monkeyCard'
 import { createModifierMango } from './create/createModifierMango'
 import ModifierMangoInv from './components/modifierInv'
+import { levelUp } from './logic/levelUP'
 //i know monkeys like bananas
 //but i like mangos more
 //so im feeding them mangos
@@ -87,9 +88,11 @@ function App() {
       if (enemyIndex >= prev.wave.enemies.length)
         return prev
       let totalDmg = 0
-      for (const monkey of prev.team) {
-        totalDmg += getMonkeyDmg(monkey)
-      }
+      const team = prev.team.map(monkey=>{
+        const dmg = getMonkeyDmg(monkey)
+        totalDmg+=dmg
+        return levelUp({...monkey,xp:monkey.xp+dmg})
+      })
       const enemies = [...prev.wave.enemies]
       const target = { ...enemies[enemyIndex] }
       target.hp = Math.max(0, target.hp - totalDmg)
@@ -106,9 +109,9 @@ function App() {
         if(Math.random()<Math.min(1,getCumulativeChance()))
           modMangos.push(createModifierMango())
         const reward = prev.wave.number * 25
-        return { ...prev, wave: createWave(prev.wave.number + 1), battling: false, mangos: prev.mangos + reward, modifierMangos:modMangos }
+        return { ...prev, team:team, wave: createWave(prev.wave.number + 1), battling: false, mangos: prev.mangos + reward, modifierMangos:modMangos }
       }
-      return { ...prev, wave: { ...prev.wave, enemies, currentEnemy: next } }
+      return { ...prev, team:team, wave: { ...prev.wave, enemies, currentEnemy: next } }
     })
   }
 
