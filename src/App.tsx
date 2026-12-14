@@ -22,7 +22,7 @@ function App() {
     wave: createWave(1),
     battling: false,
     lost: false,
-    modifierMangos:[createModifierMango(),createModifierMango(),createModifierMango(),createModifierMango(),],
+    modifierMangos:[createModifierMango(),createModifierMango(),createModifierMango()],
   })
   const [selected, setSelected] = useState<number | null>(null)
   const [tick, setTick] = useState(0)
@@ -182,7 +182,8 @@ function App() {
           if (xp >= xpNextLvl) {
             xp -= xpNextLvl
             lvl += 1
-            xpNextLvl = Math.ceil(xpNextLvl * 1.05)
+            prod*=1.1
+            xpNextLvl = Math.ceil(xpNextLvl * 1.15)
           }
           return { ...tree, mangoProd: prod, level: lvl, xp: xp, nextXPLevel: xpNextLvl }
         })
@@ -237,7 +238,10 @@ function App() {
           </div>
         ))}
       </div>
+      <details>
+      <summary className='summaryThing'>Modifier Inventory</summary>
       <ModifierMangoInv mangos={game.modifierMangos} canEquip={selected!==null&&game.team[selected].mangos.includes(null)} equip={handleMangoEquip}></ModifierMangoInv>
+      </details>
       <div className='wave'>
         <h2>Current Wave: {game.wave.number}</h2>
         {game.battling && (
