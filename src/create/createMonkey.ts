@@ -2,7 +2,7 @@ import { monkeyDefaults, simpleMonkeyDefault, type monkey, type monkeyType } fro
 
 export function createMonkey() {
     const type = monkeyProb()
-    let monkey: monkey = simpleMonkeyDefault
+    let monkey: monkey = {...simpleMonkeyDefault}
     for (const temp of monkeyDefaults) {
         if (temp.type === type)
             monkey = { ...temp, mangos: [...temp.mangos] }
