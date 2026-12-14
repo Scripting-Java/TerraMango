@@ -20,17 +20,17 @@ interface monkeyCard {
 function getMonkeyImg(type: monkeyType) {
     if (type === "simple")
         return simple
-    if(type==="genius")
+    if (type === "genius")
         return genius
-    if(type==="mage")
+    if (type === "mage")
         return mage
-    if(type==="buff")
+    if (type === "buff")
         return buff
-    if(type==="super")
+    if (type === "super")
         return superMonkey
-    if(type==="lazy")
+    if (type === "lazy")
         return lazy
-    if(type==="zombie")
+    if (type === "zombie")
         return zombie
 }
 
@@ -46,6 +46,35 @@ function MonkeyCard({ monkey, index, selected, select, spin, canSpin }: monkeyCa
                 <p>Defense:{monkey.def.toFixed(2)}</p>
                 <p>Intelligence:{monkey.int.toFixed(2)}</p>
             </details>
+            <div className="mangos">
+                {monkey.mangos.map((mango, index) => (
+                    <div className={`mango ${mango?.type}`} key={index}>
+                        {mango ? (
+                            <>
+                                <h3>{mango.name}</h3>
+                                {mango.isMult && mango.atk !== undefined && (
+                                    <p>ATK: {(mango.atk + 1) * 100}%</p>
+                                )}
+                                {mango.isMult && mango.def !== undefined && (
+                                    <p>DEF: {(mango.def + 1) * 100}%</p>
+                                )}
+                                {mango.isMult && mango.int !== undefined && (
+                                    <p>INT: {(mango.int + 1) * 100}%</p>
+                                )}
+                                {!mango.isMult && mango.atk !== undefined && (
+                                    <p>ATK: {(mango.atk)}</p>
+                                )}
+                                {!mango.isMult && mango.def !== undefined && (
+                                    <p>DEF: {(mango.def)}</p>
+                                )}
+                                {!mango.isMult && mango.int !== undefined && (
+                                    <p>INT: {(mango.int)}</p>
+                                )}
+                            </>
+                        ):<p>No Mango Equipped!</p>}
+                    </div>
+                ))}
+            </div>
             <div className="buttonHolder">
                 <button className="monkeyButton" onClick={select}>
                     {selected ? "Selected" : "Select"}

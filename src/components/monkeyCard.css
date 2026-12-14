@@ -44,3 +44,50 @@
 .buttonHolder{
     display:flex;
 }
+
+.mangos{
+    display: flex;
+    justify-content: center;
+    gap:8px;
+    align-items: center;
+}
+
+.mango{
+    width:250px;
+    padding:6px;
+    background-color: #f4c65e;
+    border: 2px solid #304e33;
+    border-radius: 12px;
+    color:black;
+}
+
+.sweet{
+    background-color: #f9d976;
+    border-color: #98783d;
+}
+
+.radioactive{
+    background-color: #aef33f;
+    border-color: #98783d;
+}
+
+.sour{
+    background-color: #e2f5d1;
+    border-color: #98783d;
+}
+
+.spiky{
+    background-color: #e7a832;
+    border-color: #98783d;
+}
+
+.ripe{
+    background-color: #ff891c;
+    border-color: #98783d;
+}
+
+.rotten{
+    background-color: #555042;
+    border-color: #98783d;
+    color: white;
+}
