@@ -1,9 +1,11 @@
 import type { monkey } from "../types/monkey";
+import { getMonkeyBuffs } from "./monkeyBuffs";
 
 export function getAttackInterval(team:monkey[]):number{
     let totalDef = 0
     for(const monkey of team){
-        totalDef+=monkey.def
+        const monkeyDef = getMonkeyBuffs(monkey).def
+        totalDef+=monkeyDef
     }
     const normalPause = 3.5
     const normalDef = 54
