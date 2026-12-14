@@ -29,15 +29,15 @@ function App() {
   const treeCost = 25
 
   function handleTeamChange() {
-    if (selected !== null && !game.lost) {
-      setGame({ ...game, team: spin(game.team, selected) })
+    if (selected !== null && !game.lost && game.mangos>20) {
+      setGame({ ...game, team: spin(game.team, selected), mangos: game.mangos-20 })
       setSelected(null)
     }
   }
 
   function buyTree() {
     setGame(prev => {
-      if (prev.mangos < treeCost)
+      if (prev.mangos <= treeCost)
         return prev
       return {
         ...prev, mangos: prev.mangos - treeCost,
@@ -215,9 +215,9 @@ function App() {
     <>
       <h1>MangoMonkeys</h1>
       <div className='addStyle'>
-        <p>Mangos:{game.mangos}</p>
-        <p>Production:{getProd()}</p>
-        <p>Cumulative Modifier Mango Chance:{(getCumulativeChance() * 100).toFixed(2)}%</p>
+        <p>Mangos: {game.mangos.toFixed(0)}</p>
+        <p>Production: {getProd().toFixed(2)} Mangos/Second</p>
+        <p>Modifier Mango Chance: {(getCumulativeChance() * 100).toFixed(2)}%</p>
       </div>
       <details>
         <summary className='summaryThing'>Team:</summary>
