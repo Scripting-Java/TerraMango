@@ -22,7 +22,7 @@ function App() {
     wave: createWave(1),
     battling: false,
     lost: false,
-    modifierMangos:[createModifierMango(),createModifierMango(),createModifierMango()],
+    modifierMangos: [createModifierMango(), createModifierMango(), createModifierMango()],
   })
   const [selected, setSelected] = useState<number | null>(null)
   const [tick, setTick] = useState(0)
@@ -41,7 +41,7 @@ function App() {
         return prev
       return {
         ...prev, mangos: prev.mangos - treeCost,
-        trees: [...prev.trees, { mangoProd: 1, modMangoChance: 0.01, level: 1, xp: 0, nextXPLevel: 100 }]
+        trees: [...prev.trees, { mangoProd: 1, modMangoChance: (Math.random() * 0.5 + 0.2) / 100, level: 1, xp: 0, nextXPLevel: 100 }]
       }
     })
   }
@@ -88,10 +88,10 @@ function App() {
       if (enemyIndex >= prev.wave.enemies.length)
         return prev
       let totalDmg = 0
-      const team = prev.team.map(monkey=>{
+      const team = prev.team.map(monkey => {
         const dmg = getMonkeyDmg(monkey)
-        totalDmg+=dmg
-        return levelUp({...monkey,xp:monkey.xp+dmg})
+        totalDmg += dmg
+        return levelUp({ ...monkey, xp: monkey.xp + dmg })
       })
       const enemies = [...prev.wave.enemies]
       const target = { ...enemies[enemyIndex] }
@@ -106,12 +106,12 @@ function App() {
       //return properly
       if (complete) {
         const modMangos = [...prev.modifierMangos]
-        if(Math.random()<Math.min(1,getCumulativeChance()))
+        if (Math.random() < Math.min(1, getCumulativeChance()))
           modMangos.push(createModifierMango())
         const reward = prev.wave.number * 25
-        return { ...prev, team:team, wave: createWave(prev.wave.number + 1), battling: false, mangos: prev.mangos + reward, modifierMangos:modMangos }
+        return { ...prev, team: team, wave: createWave(prev.wave.number + 1), battling: false, mangos: prev.mangos + reward, modifierMangos: modMangos }
       }
-      return { ...prev, team:team, wave: { ...prev.wave, enemies, currentEnemy: next } }
+      return { ...prev, team: team, wave: { ...prev.wave, enemies, currentEnemy: next } }
     })
   }
 
@@ -123,40 +123,40 @@ function App() {
   }
 
   //index of slot to unequip
-  function handleMangoEquip(index:number){
-    if(selected===null)
+  function handleMangoEquip(index: number) {
+    if (selected === null)
       return
-    setGame(prev=>{
+    setGame(prev => {
       const team = [...prev.team]
-      const monkey = {...team[selected], mangos:[...team[selected].mangos]}
+      const monkey = { ...team[selected], mangos: [...team[selected].mangos] }
       //ik this weird but apparently this most efficient way to
       //find first empty slot
       const slot = monkey.mangos.indexOf(null)
-      if(slot===-1)
+      if (slot === -1)
         return prev
       monkey.mangos[slot] = prev.modifierMangos[index]
-      team[selected]=monkey
+      team[selected] = monkey
       const modifiers = [...prev.modifierMangos]
-      modifiers.splice(index,1)
-      return {...prev,team,modifierMangos:modifiers}
+      modifiers.splice(index, 1)
+      return { ...prev, team, modifierMangos: modifiers }
     })
   }
 
-  function unequipMango(index:number){
-    if(selected===null)
+  function unequipMango(index: number) {
+    if (selected === null)
       return
-    setGame(prev=>{
+    setGame(prev => {
       const team = [...prev.team]
-      const monkey = {...team[selected],mangos:[...team[selected].mangos]}
+      const monkey = { ...team[selected], mangos: [...team[selected].mangos] }
       const mango = monkey.mangos[index]
       //can't unequip if you don't have mango
-      if(!mango)
+      if (!mango)
         return prev
       //make previous slot empty
       monkey.mangos[index] = null
       //overwrite w/ new copy of monkey
-      team[selected]=monkey
-      return {...prev,team:team,modifierMangos:[...prev.modifierMangos,mango]}
+      team[selected] = monkey
+      return { ...prev, team: team, modifierMangos: [...prev.modifierMangos, mango] }
     })
   }
 
@@ -182,7 +182,7 @@ function App() {
           if (xp >= xpNextLvl) {
             xp -= xpNextLvl
             lvl += 1
-            prod*=1.1
+            prod *= 1.1
             xpNextLvl = Math.ceil(xpNextLvl * 1.15)
           }
           return { ...tree, mangoProd: prod, level: lvl, xp: xp, nextXPLevel: xpNextLvl }
@@ -214,41 +214,47 @@ function App() {
   return (
     <>
       <h1>MangoMonkeys</h1>
-      <p>Mangos:{game.mangos}</p>
-      <p>Production:{getProd()}</p>
-      <p>Cumulative Modifier Mango Chance:{getCumulativeChance() * 100}%</p>
-      <p>Team:</p>
-      <div className='vert'>
-        {game.team.map((monkey, ind) => (
-          <MonkeyCard key={monkey.id} monkey={monkey} index={ind} selected={selected===ind} select={()=>setSelected(ind)} spin={handleTeamChange} canSpin={selected!==null} unequip={unequipMango}></MonkeyCard>
-        ))}
-      </div>
-      <h2>Orchard</h2>
-      <button onClick={buyTree} disabled={game.mangos < treeCost}>
-        Buy A Tree For {treeCost} Mangos
-      </button>
-      <div className='vert'>
-        {game.trees.map((tree, ind) => (
-          <div className='card' key={ind}>
-            <h3>Mango Tree {ind + 1}</h3>
-            <p>Level: {tree.level}</p>
-            <p>Production: {tree.mangoProd.toFixed(2)}</p>
-            <p>Modifier Chance: {(tree.modMangoChance * 100).toFixed(2)}%</p>
-            <p>XP: {tree.xp.toFixed(2)}/{tree.nextXPLevel}</p>
-          </div>
-        ))}
+      <div className='addStyle'>
+        <p>Mangos:{game.mangos}</p>
+        <p>Production:{getProd()}</p>
+        <p>Cumulative Modifier Mango Chance:{(getCumulativeChance() * 100).toFixed(2)}%</p>
       </div>
       <details>
-      <summary className='summaryThing'>Modifier Inventory</summary>
-      <ModifierMangoInv mangos={game.modifierMangos} canEquip={selected!==null&&game.team[selected].mangos.includes(null)} equip={handleMangoEquip}></ModifierMangoInv>
+        <summary className='summaryThing'>Team:</summary>
+        <div className='vert'>
+          {game.team.map((monkey, ind) => (
+            <MonkeyCard key={monkey.id} monkey={monkey} index={ind} selected={selected === ind} select={() => setSelected(ind)} spin={handleTeamChange} canSpin={selected !== null} unequip={unequipMango}></MonkeyCard>
+          ))}
+        </div>
+      </details>
+      <details>
+        <summary className='summaryThing'>Orchard</summary>
+        <button onClick={buyTree} disabled={game.mangos < treeCost}>
+          Buy A Tree For {treeCost} Mangos
+        </button>
+        <div className='vert'>
+          {game.trees.map((tree, ind) => (
+            <div className='card' key={ind}>
+              <h3>Mango Tree {ind + 1}</h3>
+              <p>Level: {tree.level}</p>
+              <p>Production: {tree.mangoProd.toFixed(2)}</p>
+              <p>Modifier Chance: {(tree.modMangoChance * 100).toFixed(2)}%</p>
+              <p>XP: {tree.xp.toFixed(2)}/{tree.nextXPLevel}</p>
+            </div>
+          ))}
+        </div>
+      </details>
+      <details>
+        <summary className='summaryThing'>Modifier Inventory</summary>
+        <ModifierMangoInv mangos={game.modifierMangos} canEquip={selected !== null && game.team[selected].mangos.includes(null)} equip={handleMangoEquip}></ModifierMangoInv>
       </details>
       <div className='wave'>
-        <h2>Current Wave: {game.wave.number}</h2>
+        <h2 className='addStyle'>Current Wave: {game.wave.number}</h2>
         {game.battling && (
-          <>
+          <div className='addStyle'>
             <h3>{game.wave.enemies[game.wave.currentEnemy].name}</h3>
-            <p>HP:{game.wave.enemies[game.wave.currentEnemy].hp}/{game.wave.enemies[game.wave.currentEnemy].maxHP}</p>
-          </>
+            <p>HP:{game.wave.enemies[game.wave.currentEnemy].hp.toFixed(2)}/{game.wave.enemies[game.wave.currentEnemy].maxHP}</p>
+          </div>
         )}
       </div>
       {!game.lost &&
@@ -256,7 +262,7 @@ function App() {
           {game.battling ? "Battling" : "Fight"}
         </button>}
       {game.battling && (
-        <button onClick={handleAttack} disabled={tick < getAttackInterval(game.team)}>Attack</button>
+        <button onClick={handleAttack} className={tick < getAttackInterval(game.team) ? "cant" : "can"} disabled={tick < getAttackInterval(game.team)}>Attack</button>
       )}
       {game.lost && (
         <div className='lost'>
